@@ -19,7 +19,15 @@ public class TemplateService {
         return repository.findAll();
     }
 
-    public Template save(Template template) {
+    public Template findById(Long id) {
+        return repository.findById(id).orElse(null);
+    }
+
+    public Template create(Template template) {
         return repository.save(template);
+    }
+
+    public void delete(Long id) {
+        repository.deleteById(id);
     }
 }

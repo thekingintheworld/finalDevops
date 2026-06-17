@@ -21,8 +21,18 @@ public class TemplateController {
         return service.findAll();
     }
 
+    @GetMapping("/{id}")
+    public Template getById(@PathVariable Long id) {
+        return service.findById(id);
+    }
+
     @PostMapping
     public Template create(@RequestBody Template template) {
-        return service.save(template);
+        return service.create(template);
+    }
+
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable Long id) {
+        service.delete(id);
     }
 }

@@ -21,9 +21,22 @@ public class ProfileController {
         return service.findAll();
     }
 
+    @GetMapping("/{id}")
+    public Profile getById(@PathVariable Long id) {
+        return service.findById(id);
+    }
+
     @PostMapping
     public Profile create(@RequestBody Profile profile) {
-        return service.save(profile);
+        return service.create(profile);
+    }
+
+    @PutMapping("/{id}")
+    public Profile update(
+            @PathVariable Long id,
+            @RequestBody Profile profile) {
+
+        return service.update(id, profile);
     }
 
     @DeleteMapping("/{id}")

@@ -3,6 +3,11 @@ package com.example.idcard.repository;
 import com.example.idcard.model.Template;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface TemplateRepository
-        extends JpaRepository<Template, Long> {
+import java.util.Optional;
+
+public interface TemplateRepository extends JpaRepository<Template, Long> {
+
+    Optional<Template> findByTemplateName(String templateName);
+
+    boolean existsByTemplateName(String templateName);
 }
