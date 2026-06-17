@@ -1,7 +1,7 @@
-package com.example.idcard.controller;
+package com.example.demo.controller;
 
-import com.example.idcard.model.Template;
-import com.example.idcard.service.TemplateService;
+import com.example.demo.model.Template;
+import com.example.demo.service.TemplateService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;

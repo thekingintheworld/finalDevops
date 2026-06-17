@@ -1,7 +1,7 @@
-package com.example.idcard.controller;
+package com.example.demo.controller;
 
-import com.example.idcard.model.Profile;
-import com.example.idcard.service.ProfileService;
+import com.example.demo.model.Profile;
+import com.example.demo.service.ProfileService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -32,10 +32,7 @@ public class ProfileController {
     }
 
     @PutMapping("/{id}")
-    public Profile update(
-            @PathVariable Long id,
-            @RequestBody Profile profile) {
-
+    public Profile update(@PathVariable Long id, @RequestBody Profile profile) {
         return service.update(id, profile);
     }
 

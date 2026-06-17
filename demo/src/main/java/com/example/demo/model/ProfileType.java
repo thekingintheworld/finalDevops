@@ -1,4 +1,4 @@
-package com.example.idcard.model;
+package com.example.demo.model;
 
 public enum ProfileType {
     STUDENT,

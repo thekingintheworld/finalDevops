@@ -1,6 +1,6 @@
-package com.example.idcard.repository;
+package com.example.demo.repository;
 
-import com.example.idcard.model.Template;
+import com.example.demo.model.Template;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

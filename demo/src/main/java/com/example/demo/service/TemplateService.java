@@ -1,7 +1,7 @@
-package com.example.idcard.service;
+package com.example.demo.service;
 
-import com.example.idcard.model.Template;
-import com.example.idcard.repository.TemplateRepository;
+import com.example.demo.model.Template;
+import com.example.demo.repository.TemplateRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

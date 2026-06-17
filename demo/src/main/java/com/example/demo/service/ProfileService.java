@@ -1,7 +1,7 @@
-package com.example.idcard.service;
+package com.example.demo.service;
 
-import com.example.idcard.model.Profile;
-import com.example.idcard.repository.ProfileRepository;
+import com.example.demo.model.Profile;
+import com.example.demo.repository.ProfileRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -30,25 +30,25 @@ public class ProfileService {
     public Profile update(Long id, Profile profile) {
 
         Profile existing = repository.findById(id).orElse(null);
+        if (existing == null) return null;
 
-        if (existing == null) {
-            return null;
-        }
-
-        existing.setFirstName(profile.getFirstName());
-        existing.setLastName(profile.getLastName());
+        existing.setFullName(profile.getFullName());
         existing.setEmail(profile.getEmail());
         existing.setPhone(profile.getPhone());
-        existing.setProfileType(profile.getProfileType());
+        existing.setDepartment(profile.getDepartment());
+        existing.setTitle(profile.getTitle());
+        existing.setBloodGroup(profile.getBloodGroup());
+        existing.setDateOfBirth(profile.getDateOfBirth());
+        existing.setExpiryDate(profile.getExpiryDate());
+        existing.setPhotoFileName(profile.getPhotoFileName());
+        existing.setPhotoContentType(profile.getPhotoContentType());
+        existing.setType(profile.getType());
+        existing.setBarcodeType(profile.getBarcodeType());
 
         return repository.save(existing);
     }
 
     public void delete(Long id) {
         repository.deleteById(id);
-    }
-
-    public boolean exists(String email) {
-        return repository.existsByEmail(email);
     }
 }
