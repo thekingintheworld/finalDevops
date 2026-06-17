@@ -1,0 +1,40 @@
+version: "3.8"
+
+services:
+  web:
+    image: php:8.2-apache
+    container_name: web-container
+    ports:
+      - "8443:80"
+      - "2222:22"
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_NAME: B-SOEUN_SEREYVATH-db
+      DB_USER: root
+      DB_PASSWORD: vathsql110925
+    command: >
+      bash -c "
+      apt-get update &&
+      apt-get install -y openssh-server nginx git &&
+      service ssh start &&
+      echo 'server {
+        listen 80;
+        location / {
+          proxy_pass http://localhost:8080;
+        }
+      }' > /etc/nginx/sites-available/default &&
+      service nginx start &&
+      apache2-foreground
+      "
+
+  db:
+    image: mysql:8.0
+    container_name: mysql-container
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: vathsql110925
+      MYSQL_DATABASE: B-SOEUN_SEREYVATH-db
+    ports:
+      - "3307:3306"

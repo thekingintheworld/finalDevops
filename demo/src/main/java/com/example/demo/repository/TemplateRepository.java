@@ -7,7 +7,7 @@ import java.util.Optional;
 
 public interface TemplateRepository extends JpaRepository<Template, Long> {
 
-    Optional<Template> findByTemplateName(String templateName);
+    Optional<Template> findByName(String name);
 
-    boolean existsByTemplateName(String templateName);
+    boolean existsByName(String name);
 }
