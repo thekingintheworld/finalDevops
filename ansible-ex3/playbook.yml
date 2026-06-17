@@ -1,0 +1,23 @@
+- name: DevOps Exercise 3
+  hosts: web
+  tasks:
+
+    - name: Git pull latest code
+      shell: |
+        cd /mnt/d/I4/Semeester2/Devops/finalexam/demo
+        git reset --hard
+        git pull || true
+
+    - name: Build project (Maven/Gradle)
+      shell: |
+        cd /mnt/d/I4/Semeester2/Devops/finalexam/demo
+        mvn clean install || true
+
+    - name: Run test with SQLite
+      shell: |
+        cd /mnt/d/I4/Semeester2/Devops/finalexam/demo
+        mvn test -Dspring.profiles.active=test
+
+    - name: Backup MySQL database
+      shell: |
+        docker exec mysql-container mysqldump -u root -pHello@123 B-SOEUN_SEREYVATH-db > backup.sql
